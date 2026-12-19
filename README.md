@@ -5,8 +5,6 @@ A small curiosity project: if you ignore titles, descriptions and genre labels, 
 
 Short answer: **yes, five usable groups, but they overlap rather than sit in clean islands.** The notebook walks through how I got there, where the data fought back, and how far the result can be trusted.
 
-![What makes each group different](images/03_group_profiles.png)
-
 ## The idea
 
 Streaming catalogues are huge, and tagging every title by hand ("Comedy", "Kids' TV") is slow work. I wanted to see how much structure is hiding in a few plain numbers, with no human labels at all.
@@ -28,12 +26,8 @@ Genre tags are never used to build the groups. One tag, "Kids' TV", is used *aft
 ### 1. Raw numbers mislead; scaling matters
 Clustering on the raw columns just sorts shows by release year, because year has a far bigger spread than the others (about 5.7 vs about 0.5 for number of countries). The groups say more about units than about shows. Standardising every column fixes it.
 
-![Spread of raw columns](images/01_why_scaling.png)
-
 ### 2. There is no obvious "right" number of groups
 The elbow plot has no sharp corner, so choosing k is a judgement. I went with **5**: at 4, two different kinds of adult show get merged; at 6, the extra group is only 43 shows.
-
-![Elbow plot](images/02_elbow.png)
 
 ### 3. The five groups
 
@@ -50,8 +44,6 @@ The "Kids' TV" tag was never given to the algorithm, yet 66.4% of group 2 has it
 ### 4. A second method mostly agrees
 I re-grouped the shows with hierarchical (Ward) clustering, which builds a tree by repeatedly merging the two closest groups, and compared the two methods.
 
-![Dendrogram](images/04_dendrogram.png)
-
 | K-Means group | Shows landing in the matching Ward group |
 |---|---|
 | 0 Multi-genre | 98.3% |
@@ -59,8 +51,6 @@ I re-grouped the shows with hierarchical (Ward) clustering, which builds a tree 
 | 2 Kids' shows | 78.1% |
 | 3 Long-running | 90.6% |
 | 4 Co-productions | 98.5% |
-
-![Where the two methods put each show](images/05_methods_agree.png)
 
 The **co-production** group is the most solid. The **kids' group is the blurriest**: roughly one in five of its shows is pulled into other groups by the second method. The silhouette score is 0.33, which fits the picture of overlapping regions rather than separate islands.
 
